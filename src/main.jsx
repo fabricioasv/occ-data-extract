@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
@@ -7,6 +7,7 @@ function App() {
   const [documentType, setDocumentType] = useState('medical-procedures');
   const [status, setStatus] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
+  const fileInputRef = useRef(null);
 
   async function extract(event) {
     event.preventDefault();
@@ -35,7 +36,11 @@ function App() {
       link.download = `${file.name.replace(/\.pdf$/i, '')}.csv`;
       link.click();
       URL.revokeObjectURL(url);
-      setStatus({ text: 'CSV gerado com sucesso.' });
+      window.alert('CSV gerado com sucesso.');
+      setFile(null);
+      setDocumentType('medical-procedures');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      setStatus('');
     } catch (error) {
       setStatus({ error: true, text: `Erro: ${error.message}` });
     } finally {
@@ -54,7 +59,7 @@ function App() {
         <option value="remuneration">Tabela de remuneração de gabaritos</option>
       </select>
       <label htmlFor="pdfFile">Arquivo PDF</label>
-      <input id="pdfFile" type="file" accept="application/pdf,.pdf" onChange={event => setFile(event.target.files?.[0] ?? null)} required />
+      <input ref={fileInputRef} id="pdfFile" type="file" accept="application/pdf,.pdf" onChange={event => setFile(event.target.files?.[0] ?? null)} required />
       <p className="file-name">{file?.name ?? 'Nenhum arquivo selecionado'}</p>
       <button type="submit" disabled={isProcessing || !file}>{isProcessing ? 'Processando…' : 'Extrair CSV'}</button>
       <p className={status?.error ? 'error' : ''} role="status">{status?.text}</p>
