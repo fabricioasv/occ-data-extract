@@ -41,6 +41,7 @@ function App() {
       setDocumentType('medical-procedures');
       if (fileInputRef.current) fileInputRef.current.value = '';
       setStatus('');
+      fileInputRef.current?.click();
     } catch (error) {
       setStatus({ error: true, text: `Erro: ${error.message}` });
     } finally {
