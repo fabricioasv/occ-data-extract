@@ -53,6 +53,6 @@ A resposta bem-sucedida é um arquivo CSV UTF-8.
 
 ## Publicação no Azure Static Web Apps
 
-O workflow [azure-static-web-apps.yml](.github/workflows/azure-static-web-apps.yml) publica o frontend gerado em `dist` e a API em `api`.
+O workflow [azure-static-web-apps-purple-pond-08837380f.yml](.github/workflows/azure-static-web-apps-purple-pond-08837380f.yml) publica o frontend gerado em `dist` e a API em `api`.
 
 No GitHub, configure o secret `AZURE_STATIC_WEB_APPS_API_TOKEN` com o token do recurso Azure Static Web Apps. A configuração de runtime (`node:22`) fica em `public/staticwebapp.config.json`, que o Vite copia para o diretório de publicação.
