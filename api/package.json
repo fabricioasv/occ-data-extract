@@ -1,0 +1,18 @@
+{
+  "name": "occextract-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "func start --javascript",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.7.2",
+    "pdf-parse": "^2.4.5"
+  }
+}
